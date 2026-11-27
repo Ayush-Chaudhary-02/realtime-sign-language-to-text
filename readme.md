@@ -314,11 +314,11 @@ These accounts are active and can be used to explore the portal:
 
 | # | Email ID | USN |
 |:---:|---|---|
-| 1 | `shatri2009@gmail.com` | `23926208100` |
-| 2 | `yashkhemnani523@gmail.com` | `23926208012` |
-| 3 | `shuklamarsh@gmail.com` | `23926208078` |
-| 4 | `yashrajgurejani@gmail.com` | `23926208161` |
-| 5 | `chaudharyayush9315@gmail.com` | `23926208001` |
+| 1 | `shatri2009@gmail.com` | `2392608100` |
+| 2 | `yashkhemnani523@gmail.com` | `2392608012` |
+| 3 | `shuklamarsh@gmail.com` | `2392608078` |
+| 4 | `yashrajgurejani@gmail.com` | `2392608161` |
+| 5 | `chaudharyayush9315@gmail.com` | `2392608001` |
 
 ---
 
