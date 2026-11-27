@@ -30,7 +30,9 @@
 ![Real-time Data](https://img.shields.io/badge/Data-Real--time-2E7D32?style=flat-square)
 ![Made in Bengaluru](https://img.shields.io/badge/Made_in-Bengaluru-172A46?style=flat-square)
 
-[**Features**](#features) · [**Lexis AI**](#lexis) · [**Architecture**](#architecture) · [**Quick Start**](#quick-start) · [**Login**](#login) · [**API**](#api) · [**Roadmap**](#roadmap)
+### 🌐 [Live Demo → Open the Portal](https://express-chestnut-jxgg2nc.tmp.now/login)
+
+[**Features**](#features) · [**Lexis AI**](#lexis) · [**Architecture**](#architecture) · [**Login**](#login) · [**API**](#api) · [**Roadmap**](#roadmap)
 
 </div>
 
@@ -83,6 +85,10 @@ Students at **Bosscoder School of Technology** juggle **WhatsApp groups, Excel s
   </tr>
 </table>
 
+---
+
+<a id="features"></a>
+
 ## ✨ Key Features
 
 <table>
@@ -90,7 +96,7 @@ Students at **Bosscoder School of Technology** juggle **WhatsApp groups, Excel s
 <td width="50%" valign="top">
 
 ### 🔐 Simple Login
-Sign in with just your **Email ID + USN** (or Google Sign-In). One login scopes the entire portal (timetable, attendance, marks, assignments, and Lexis) to the authenticated student.
+Sign in with just your **Email ID + USN**. One login scopes the entire portal (timetable, attendance, marks, assignments, and Lexis) to the authenticated student.
 
 </td>
 <td width="50%" valign="top">
@@ -186,7 +192,7 @@ Because attendance, marks and deadlines are computed by tools from **live data**
 │   Student    │──────▶ │         FRONTEND · Next.js         │
 └──────────────┘        │  Dashboard · Results · Syllabus    │
                         │  Faculty · Lexis Chat              │
-                        │  NextAuth (Google OAuth + USN)     │
+                        │  Login (Email ID + USN)            │
                         └─────────────────┬──────────────────┘
                                           │ REST API
                                           ▼
@@ -250,7 +256,7 @@ A refined **collegiate-editorial** aesthetic:
 | **AI Agent (Lexis)** | LangGraph — stateful agent with deterministic tool calling |
 | **RAG** | LangChain · ChromaDB (persistent local vector store) |
 | **LLM** | Google Gemini `gemini-2.5-flash` via `langchain-google-genai` (free tier) |
-| **Auth** | NextAuth.js · Email ID + USN login · Google OAuth |
+| **Auth** | Email ID + USN login |
 
 ---
 
@@ -278,93 +284,9 @@ campus-copilot/
 │   └── requirements.txt
 ├── docs/
 │   └── screenshots/                # README images
-├── .env.example
 ├── LICENSE
 └── README.md
 ```
-
----
-
-<a id="quick-start"></a>
-
-## ⚡ Quick Start
-
-### Prerequisites
-
-- **Node.js** v18+
-- **Python** 3.10+
-- A free **Gemini API key** from [Google AI Studio](https://aistudio.google.com/)
-
-### 1. Clone
-
-```bash
-git clone https://github.com/<your-username>/campus-copilot-bst.git
-cd campus-copilot-bst
-```
-
-### 2. Configure environment
-
-```bash
-cp .env.example .env
-```
-
-```env
-# ── Backend ──────────────────────────────
-GEMINI_API_KEY=your_free_gemini_api_key_here
-ATTENDANCE_FILE=data/attendance-batch2026-2026-08-19.xlsx
-
-# ── Frontend ─────────────────────────────
-NEXT_PUBLIC_API_URL=http://localhost:8000
-
-# ── Optional: Google OAuth ───────────────
-GOOGLE_CLIENT_ID=your_google_client_id
-GOOGLE_CLIENT_SECRET=your_google_client_secret
-NEXTAUTH_SECRET=your_random_secret
-```
-
-> [!TIP]
-> Generate a `NEXTAUTH_SECRET` with `openssl rand -base64 32`.
-
-> [!WARNING]
-> Never commit `.env`. Keep it listed in `.gitignore`.
-
-### 3. Start the backend
-
-<details open>
-<summary><b>macOS / Linux</b></summary>
-
-```bash
-cd backend
-python -m venv venv
-source venv/bin/activate
-pip install -r requirements.txt
-uvicorn app.main:app --reload --port 8000
-```
-</details>
-
-<details>
-<summary><b>Windows</b></summary>
-
-```powershell
-cd backend
-python -m venv venv
-venv\Scripts\activate
-pip install -r requirements.txt
-uvicorn app.main:app --reload --port 8000
-```
-</details>
-
-API → **http://localhost:8000** · Swagger docs → **http://localhost:8000/docs**
-
-### 4. Start the frontend
-
-```bash
-cd frontend
-npm install
-npm run dev
-```
-
-Open **http://localhost:3000** and log in. 🎉
 
 ---
 
@@ -372,7 +294,7 @@ Open **http://localhost:3000** and log in. 🎉
 
 ## 🔑 Login Credentials
 
-Campus Copilot uses only **two credentials** to sign in:
+The portal is live, so there is nothing to install. Sign in with just **two credentials**:
 
 | Field | What to enter |
 |---|---|
@@ -381,11 +303,10 @@ Campus Copilot uses only **two credentials** to sign in:
 
 **Steps to log in:**
 
-1. Open **http://localhost:3000**
+1. Open the **[live portal](https://express-chestnut-jxgg2nc.tmp.now/login)**
 2. Enter your **Email ID**
 3. Enter your **USN** in the password field
 4. Click **Login**. The portal loads your section, timetable, real-time attendance, marks and assignments automatically.
-
 
 ### ✅ Working Test Accounts
 
@@ -407,7 +328,7 @@ These accounts are active and can be used to explore the portal:
 
 | Method | Endpoint | Description |
 |:---:|---|---|
-| `POST` | `/api/auth/login` | Authenticate via Email ID + USN or Google OAuth |
+| `POST` | `/api/auth/login` | Authenticate via Email ID + USN |
 | `GET` | `/api/attendance/{usn}` | Real-time daily logs, monthly totals, subject-wise % |
 | `GET` | `/api/marks/{usn}` | IA1 marks with section & cohort benchmarks |
 | `GET` `POST` | `/api/assignments/{usn}` | Fetch or toggle assignment completion |
@@ -416,37 +337,9 @@ These accounts are active and can be used to explore the portal:
 | `GET` | `/api/faculty` | Leadership & Semester 1 faculty directory |
 | `POST` | `/api/chat` | Chat with Lexis (LangGraph tool calling + RAG) |
 
-<details>
-<summary><b>Example: chat with Lexis via cURL</b></summary>
-
-```bash
-curl -X POST http://localhost:8000/api/chat \
-  -H "Content-Type: application/json" \
-  -d '{"usn": "23926208100", "message": "What is my attendance in each subject?"}'
-```
-</details>
-
 ---
 
 ## 🧰 Troubleshooting
-
-<details>
-<summary><b><code>GEMINI_API_KEY</code> not found / 401 from Gemini</b></summary>
-
-Make sure `.env` is in the folder the backend is started from (or the project root, depending on your config), and restart `uvicorn` after editing it.
-</details>
-
-<details>
-<summary><b>Frontend shows "Network Error"</b></summary>
-
-Check that the backend is running on port `8000` and that `NEXT_PUBLIC_API_URL` matches. Restart `npm run dev` after changing env variables.
-</details>
-
-<details>
-<summary><b>Lexis doesn't know syllabus content</b></summary>
-
-The ChromaDB index may be empty. Confirm the PDFs exist in `backend/data/syllabus/` and that the indexer in `rag.py` ran on startup.
-</details>
 
 <details>
 <summary><b>Login fails with correct Email ID + USN</b></summary>
@@ -455,9 +348,9 @@ Check for extra spaces, and make sure the Email ID is entered in lowercase exact
 </details>
 
 <details>
-<summary><b>Google Sign-In fails</b></summary>
+<summary><b>The site is slow to load the first time</b></summary>
 
-Add `http://localhost:3000/api/auth/callback/google` as an authorized redirect URI in your Google Cloud OAuth client.
+Give it a few seconds on the first visit while the server starts up, then refresh.
 </details>
 
 ---
