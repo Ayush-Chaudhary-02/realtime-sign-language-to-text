@@ -234,18 +234,6 @@ Because attendance, marks and deadlines are computed by tools from **live data**
 
 ---
 
-## 🎨 Brand & Design System
-
-A refined **collegiate-editorial** aesthetic:
-
-| Role | Name | Hex |
-|---|---|---|
-| Primary / Navigation | Oxford Navy | `#172A46` |
-| Accent / Alerts | Burgundy | `#7B263A` |
-| Canvas / Background | Parchment | `#F6F2E9` |
-| Secondary / Borders | Antique Gold | `#D9C9A7` |
-
----
 
 ## 🔧 Tech Stack
 
